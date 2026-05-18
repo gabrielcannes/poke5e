@@ -39,6 +39,16 @@
 		stab: stab,
 	})
 
+	$: displayedMoveStats = moveStats && move.damageModifier != null && moveStats.damage
+		? {
+			...moveStats,
+			damage: {
+				...moveStats.damage,
+				mod: moveStats.damage.mod + move.damageModifier,
+			},
+		}
+		: moveStats
+
 	$: attributeList = moveData.power.attributeList()
 	$: bestPowers = moveData.power.bestAttribute(attributes)
 
@@ -74,9 +84,9 @@
 			</span>
 		</div>
 	</div>
-	{#if Object.values(moveStats).filter((it) => it != null).length > 0}
+	{#if Object.values(displayedMoveStats ?? {}).filter((it) => it != null).length > 0}
 		<div class="move-stats">
-			<MoveStatsInfo id={move.id} value={moveStats} />
+			<MoveStatsInfo id={move.id} value={displayedMoveStats} />
 		</div>
 	{/if}
 	<div class="space-inner smaller-font">

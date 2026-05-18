@@ -40,6 +40,7 @@
 		<SelectField label="{m.move()}" name="{moveFieldName}" bind:value={value.moveId} options={moveOptions} {disabled} on:change={onMoveChange} />
 	</Removable>
 	<IntField label="{m.maxPp()}" name="move-pp-{value.id}" bind:value={value.pp.max} {disabled} />
+	<IntField label="Damage Modifier" name="move-damage-modifier-{value.id}" bind:value={value.damageModifier} {disabled} />
 	<MarkdownField label="{m.notes()}" name="move-notes-{value.id}" bind:value={value.notes} {disabled} />
 </div>
 

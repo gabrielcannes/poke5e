@@ -32,6 +32,7 @@
 				current: pp,
 				max: pp,
 			},
+			damageModifier: 0,
 			notes: "",
 		} ]
 

@@ -1,30 +1,31 @@
+import type { Data } from "$lib/DataClass"
 import type { Attribute, Attributes } from "$lib/dnd/attributes"
 import type { CreatureSize } from "$lib/dnd/CreatureSize"
-import type { Pokemon } from "../poke5e/legacy-types"
-import type { NonVolatileStatus } from "$lib/pokemon/status"
-import type { StorageResource } from "./data"
-import type { Specializations } from "./specializations"
-import type { ChosenTrainerPath } from "./paths/ChosenTrainerPath"
 import type { ChosenFeat } from "$lib/dnd/feats/ChosenFeat"
 import type { HitDice } from "$lib/dnd/hit-dice"
-import type { SkillRanks } from "$lib/dnd/skills"
 import type { Level } from "$lib/dnd/level"
-import type { Senses } from "$lib/dnd/senses"
 import type { Speeds } from "$lib/dnd/movement"
-import type { PokemonTeraType, PokemonType } from "$lib/pokemon/types"
-import type { PokemonGender } from "$lib/pokemon/gender"
-import type { Nature } from "$lib/pokemon/nature"
+import type { Senses } from "$lib/dnd/senses"
+import type { SkillRanks } from "$lib/dnd/skills"
+import type { Move } from "$lib/moves/Move"
+import type { Resource } from "$lib/poke5e/resource"
 import type { SpeciesIdentifier } from "$lib/poke5e/species"
 import type { Ability, ReferenceAbilityId } from "$lib/pokemon/ability"
-import type { Move } from "$lib/moves/Move"
-import type { Data } from "$lib/DataClass"
-import type { Resource } from "$lib/poke5e/resource"
+import type { PokemonGender } from "$lib/pokemon/gender"
+import type { Nature } from "$lib/pokemon/nature"
 import type { Stab } from "$lib/pokemon/stab"
+import type { NonVolatileStatus } from "$lib/pokemon/status"
+import type { PokemonTeraType, PokemonType } from "$lib/pokemon/types"
+import type { Pokemon } from "../poke5e/legacy-types"
+import type { StorageResource } from "./data"
+import type { ChosenTrainerPath } from "./paths/ChosenTrainerPath"
+import type { Specializations } from "./specializations"
 
 export type LearnedMove = {
 	id: string,
 	moveId: string,
 	pp: Resource,
+	damageModifier?: number,
 	notes?: string,
 }
 
